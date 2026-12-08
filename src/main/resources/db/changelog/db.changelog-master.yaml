@@ -5,3 +5,27 @@ databaseChangeLog:
        file: db/changelog/002_init_data_brands.yml
    - include:
        file: db/changelog/003_reset_brands_sequence.yml
+   - include:
+       file: db/changelog/004_create_colors_table.yml
+   - include:
+       file: db/changelog/005_create_products_table.yml
+   - include:
+       file: db/changelog/006_create_product_import_histories_table.yml
+   - include:
+       file: db/changelog/007_create_sales_table.yml
+   - include:
+       file: db/changelog/008_create_sale_details_table.yml
+   - include:
+       file: db/changelog/009_init_data_models.yml
+   - include:
+       file: db/changelog/010_init_data_colors.yml
+   - include:
+       file: db/changelog/011_init_data_products.yml
+   - include:
+       file: db/changelog/012_init_data_product_import_histories.yml
+   - include:
+       file: db/changelog/013_init_data_sales.yml
+   - include:
+       file: db/changelog/014_init_data_sale_details.yml
+   - include:
+       file: db/changelog/015_reset_sales_model_sequences.yml

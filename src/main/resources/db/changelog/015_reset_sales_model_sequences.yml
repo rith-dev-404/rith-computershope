@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: 015_reset_sales_model_sequences
+      author: k.rith913158@gmail.com
+      dbms: postgresql
+      changes:
+        - sql:
+            sql: |
+              SELECT setval(pg_get_serial_sequence('models', 'model_id'), COALESCE((SELECT MAX(model_id) FROM models), 1), EXISTS (SELECT 1 FROM models));
+              SELECT setval(pg_get_serial_sequence('colors', 'color_id'), COALESCE((SELECT MAX(color_id) FROM colors), 1), EXISTS (SELECT 1 FROM colors));
+              SELECT setval(pg_get_serial_sequence('products', 'product_id'), COALESCE((SELECT MAX(product_id) FROM products), 1), EXISTS (SELECT 1 FROM products));
+              SELECT setval(pg_get_serial_sequence('product_import_histories', 'import_history_id'), COALESCE((SELECT MAX(import_history_id) FROM product_import_histories), 1), EXISTS (SELECT 1 FROM product_import_histories));
+              SELECT setval(pg_get_serial_sequence('sales', 'sale_id'), COALESCE((SELECT MAX(sale_id) FROM sales), 1), EXISTS (SELECT 1 FROM sales));
+              SELECT setval(pg_get_serial_sequence('sale_details', 'sale_detail_id'), COALESCE((SELECT MAX(sale_detail_id) FROM sale_details), 1), EXISTS (SELECT 1 FROM sale_details));

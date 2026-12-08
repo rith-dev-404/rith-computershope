@@ -1,0 +1,14 @@
+product_id,product_name,available_unit,image_path,sale_unit_price,color_id,model_id
+101,MacBook Air M3,10,/images/macbook-air-m3.png,1099.00,103,101
+102,MacBook Pro 14,5,/images/macbook-pro-14.png,1599.00,101,102
+103,ZenBook 14 OLED,8,/images/zenbook-14.png,999.00,104,103
+104,VivoBook 15,15,/images/vivobook-15.png,649.00,105,104
+105,Aspire 5,20,/images/aspire-5.png,549.00,103,105
+106,Predator Helios 16,4,/images/predator-helios.png,1399.00,101,106
+107,Razer Blade 15,3,/images/blade-15.png,1899.00,101,107
+108,Dell XPS 13,6,/images/xps-13.png,1199.00,102,108
+109,Dell Inspiron 15,12,/images/inspiron-15.png,599.00,104,109
+110,ThinkPad X1 Carbon,7,/images/thinkpad-x1.png,1449.00,101,110
+111,HP Pavilion 15,18,/images/pavilion-15.png,699.00,103,111
+112,MSI Katana GF66,9,/images/katana-gf66.png,899.00,105,112
+113,Gigabyte Aorus 15,2,/images/aorus-15.png,1299.00,106,113

@@ -1,0 +1,19 @@
+databaseChangeLog:
+- changeSet:
+    id: 009_init_data_models
+    author: k.rith913158@gmail.com
+    changes:
+    - loadUpdateData:
+        tableName: models
+        primaryKey: model_id
+        columns:
+        - column:
+            name: model_id
+            type: INTEGER
+        - column:
+            name: model_name
+            type: STRING
+        - column:
+            name: brand_id
+            type: INTEGER
+        file: db/data/009_init_data_models.csv

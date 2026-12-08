@@ -1,0 +1,16 @@
+databaseChangeLog:
+- changeSet:
+    id: 010_init_data_colors
+    author: k.rith913158@gmail.com
+    changes:
+    - loadUpdateData:
+        tableName: colors
+        primaryKey: color_id
+        columns:
+        - column:
+            name: color_id
+            type: INTEGER
+        - column:
+            name: color_name
+            type: STRING
+        file: db/data/010_init_data_colors.csv

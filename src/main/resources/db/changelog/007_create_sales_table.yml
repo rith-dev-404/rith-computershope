@@ -1,0 +1,19 @@
+databaseChangeLog:
+- changeSet:
+    id: 007_create_sales_table
+    author: k.rith913158@gmail.com
+    changes:
+    - createTable:
+        tableName: sales
+        columns:
+        - column:
+            autoIncrement: true
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: sales_pkey
+            name: sale_id
+            type: INTEGER
+        - column:
+            name: sold_date
+            type: TIMESTAMP

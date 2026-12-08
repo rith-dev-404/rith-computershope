@@ -1,0 +1,40 @@
+databaseChangeLog:
+- changeSet:
+    id: 005_create_products_table
+    author: k.rith913158@gmail.com
+    changes:
+    - createTable:
+        tableName: products
+        columns:
+        - column:
+            autoIncrement: true
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: products_pkey
+            name: product_id
+            type: INTEGER
+        - column:
+            name: product_name
+            type: VARCHAR(255)
+        - column:
+            name: available_unit
+            type: INTEGER
+        - column:
+            name: image_path
+            type: VARCHAR(255)
+        - column:
+            name: sale_unit_price
+            type: DECIMAL(10,2)
+        - column:
+            name: color_id
+            type: INTEGER
+            constraints:
+               foreignKeyName: fk_products_colors
+               references: colors(color_id)
+        - column:
+            name: model_id
+            type: INTEGER
+            constraints:
+               foreignKeyName: fk_products_models
+               references: models(model_id)

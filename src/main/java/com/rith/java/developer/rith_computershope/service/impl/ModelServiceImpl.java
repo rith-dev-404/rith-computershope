@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.rith.java.developer.rith_computershope.entity.Model;
+import com.rith.java.developer.rith_computershope.exception.ResourceNotFoundException;
 import com.rith.java.developer.rith_computershope.repository.ModelRepository;
 import com.rith.java.developer.rith_computershope.service.BrandService;
 import com.rith.java.developer.rith_computershope.service.ModelService;
@@ -20,6 +21,11 @@ public class ModelServiceImpl implements ModelService {
 		
 		return modelRepository.save(model);
 		
+	}
+	@Override
+	public Model getById(Integer id) {
+		return modelRepository.findById(id)
+				.orElseThrow(() -> new ResourceNotFoundException("Model", id));
 	}
 	@Override
 	public List<Model> getByBrandId(Integer Id) {

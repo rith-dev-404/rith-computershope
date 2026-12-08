@@ -1,0 +1,25 @@
+databaseChangeLog:
+- changeSet:
+    id: 012_init_data_product_import_histories
+    author: k.rith913158@gmail.com
+    changes:
+    - loadUpdateData:
+        tableName: product_import_histories
+        primaryKey: import_history_id
+        columns:
+        - column:
+            name: import_history_id
+            type: INTEGER
+        - column:
+            name: date_import
+            type: DATE
+        - column:
+            name: import_unit
+            type: INTEGER
+        - column:
+            name: price_per_unit
+            type: NUMERIC
+        - column:
+            name: product_id
+            type: INTEGER
+        file: db/data/012_init_data_product_import_histories.csv

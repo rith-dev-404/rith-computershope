@@ -1,0 +1,25 @@
+databaseChangeLog:
+- changeSet:
+    id: 014_init_data_sale_details
+    author: k.rith913158@gmail.com
+    changes:
+    - loadUpdateData:
+        tableName: sale_details
+        primaryKey: sale_detail_id
+        columns:
+        - column:
+            name: sale_detail_id
+            type: INTEGER
+        - column:
+            name: sale_id
+            type: INTEGER
+        - column:
+            name: product_id
+            type: INTEGER
+        - column:
+            name: amount
+            type: NUMERIC
+        - column:
+            name: unit
+            type: INTEGER
+        file: db/data/014_init_data_sale_details.csv
