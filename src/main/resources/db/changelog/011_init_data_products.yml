@@ -1,0 +1,31 @@
+databaseChangeLog:
+- changeSet:
+    id: 011_init_data_products
+    author: k.rith913158@gmail.com
+    changes:
+    - loadUpdateData:
+        tableName: products
+        primaryKey: product_id
+        columns:
+        - column:
+            name: product_id
+            type: INTEGER
+        - column:
+            name: product_name
+            type: STRING
+        - column:
+            name: available_unit
+            type: INTEGER
+        - column:
+            name: image_path
+            type: STRING
+        - column:
+            name: sale_unit_price
+            type: NUMERIC
+        - column:
+            name: color_id
+            type: INTEGER
+        - column:
+            name: model_id
+            type: INTEGER
+        file: db/data/011_init_data_products.csv

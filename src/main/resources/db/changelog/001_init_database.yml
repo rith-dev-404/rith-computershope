@@ -37,6 +37,6 @@ databaseChangeLog:
             type: INTEGER
             constraints:
                foreignKeyName: fk_models_brands
-               reference: brands(brand_id)
+               references: brands(brand_id)
        
         

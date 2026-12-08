@@ -1,0 +1,31 @@
+databaseChangeLog:
+- changeSet:
+    id: 006_create_product_import_histories_table
+    author: k.rith913158@gmail.com
+    changes:
+    - createTable:
+        tableName: product_import_histories
+        columns:
+        - column:
+            autoIncrement: true
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: product_import_histories_pkey
+            name: import_history_id
+            type: INTEGER
+        - column:
+            name: date_import
+            type: TIMESTAMP
+        - column:
+            name: import_unit
+            type: INTEGER
+        - column:
+            name: price_per_unit
+            type: DECIMAL(10,2)
+        - column:
+            name: product_id
+            type: INTEGER
+            constraints:
+               foreignKeyName: fk_product_import_histories_products
+               references: products(product_id)

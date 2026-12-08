@@ -1,0 +1,19 @@
+databaseChangeLog:
+- changeSet:
+    id: 004_create_colors_table
+    author: k.rith913158@gmail.com
+    changes:
+    - createTable:
+        tableName: colors
+        columns:
+        - column:
+            autoIncrement: true
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: colors_pkey
+            name: color_id
+            type: INTEGER
+        - column:
+            name: color_name
+            type: VARCHAR(255)

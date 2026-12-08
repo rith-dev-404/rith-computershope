@@ -1,0 +1,14 @@
+model_id,model_name,brand_id
+101,MacBook Air,1
+102,MacBook Pro,1
+103,ZenBook 14,2
+104,VivoBook 15,2
+105,Aspire 5,3
+106,Predator Helios,3
+107,Blade 15,4
+108,XPS 13,5
+109,Inspiron 15,5
+110,ThinkPad X1,6
+111,Pavilion 15,7
+112,Katana GF66,8
+113,Aorus 15,9
