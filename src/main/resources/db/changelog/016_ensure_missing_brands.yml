@@ -1,0 +1,11 @@
+﻿databaseChangeLog:
+  - changeSet:
+      id: 016_ensure_missing_brands
+      author: k.rith913158@gmail.com
+      dbms: postgresql
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO brands (brand_id, brand_name) VALUES (8, 'MSI') ON CONFLICT (brand_id) DO NOTHING;
+              INSERT INTO brands (brand_id, brand_name) VALUES (9, 'Gigabyte') ON CONFLICT (brand_id) DO NOTHING;
+              SELECT setval(pg_get_serial_sequence('brands', 'brand_id'), COALESCE((SELECT MAX(brand_id) FROM brands), 1), EXISTS (SELECT 1 FROM brands));
