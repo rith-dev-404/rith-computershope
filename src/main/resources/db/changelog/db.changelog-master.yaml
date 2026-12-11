@@ -18,6 +18,8 @@ databaseChangeLog:
    - include:
        file: db/changelog/016_ensure_missing_brands.yml
    - include:
+       file: db/changelog/017_create_product_images_table.yml
+   - include:
        file: db/changelog/009_init_data_models.yml
    - include:
        file: db/changelog/010_init_data_colors.yml

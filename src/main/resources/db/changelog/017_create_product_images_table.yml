@@ -1,0 +1,31 @@
+databaseChangeLog:
+- changeSet:
+    id: 017_create_product_images_table
+    author: k.rith913158@gmail.com
+    changes:
+    - createTable:
+        tableName: product_images
+        columns:
+        - column:
+            autoIncrement: true
+            constraints:
+              nullable: false
+              primaryKey: true
+              primaryKeyName: product_images_pkey
+            name: image_id
+            type: INTEGER
+        - column:
+            name: file_name
+            type: VARCHAR(255)
+        - column:
+            name: content_type
+            type: VARCHAR(100)
+        - column:
+            name: data
+            type: BYTEA
+            constraints:
+              nullable: false
+        - column:
+            name: time_created
+            type: TIMESTAMP
+            defaultValueComputed: CURRENT_TIMESTAMP
