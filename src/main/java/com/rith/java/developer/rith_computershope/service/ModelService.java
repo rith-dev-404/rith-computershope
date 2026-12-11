@@ -8,4 +8,5 @@ public interface ModelService {
 	Model save(Model model);
 	Model getById(Integer id);
 	List<Model>getByBrandId(Integer Id);
+	List<Model> getAll();
 }

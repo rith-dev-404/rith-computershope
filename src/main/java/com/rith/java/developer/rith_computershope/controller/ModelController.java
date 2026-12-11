@@ -1,6 +1,9 @@
 package com.rith.java.developer.rith_computershope.controller;
 
+import java.util.List;
+
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -31,6 +34,15 @@ public class ModelController {
 	public ResponseEntity<?> createModel(@RequestBody  ModelDTO modelDto){
 		Model model = modelMapperp.toModel(modelDto);
 			  model =modelService.save(model);
-		return ResponseEntity.ok(ModelMapper.INSTANCE.toModelDTO(model));
+		return ResponseEntity.ok(modelMapperp.toModelDTO(model));
+	}
+
+	@GetMapping
+	public ResponseEntity<?> getModels() {
+		List<ModelDTO> models = modelService.getAll()
+				.stream()
+				.map(model -> modelMapperp.toModelDTO(model))
+				.toList();
+		return ResponseEntity.ok(models);
 	}
 }

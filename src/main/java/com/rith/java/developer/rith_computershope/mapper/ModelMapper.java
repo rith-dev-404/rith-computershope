@@ -16,14 +16,11 @@ public interface ModelMapper {
 	ModelMapper INSTANCE = Mappers.getMapper(ModelMapper.class);
 	
 	@Mapping(target = "brand", source = "brandId")
+	@Mapping(target = "id", ignore = true)
 	Model toModel(ModelDTO modelDTO);
-	/*
-	default Brand toBrand(Integer brandId) {
-		Brand brand =new Brand();
-		brand.setId(brandId);
-		return brand;
-	*/
-    @Mapping(target = "brandId",source = "brand.id")
+
+	@Mapping(target = "brandId", source = "brand.id")
+	@Mapping(target = "brandName", source = "brand.name")
 	ModelDTO toModelDTO(Model model);
 	
 }

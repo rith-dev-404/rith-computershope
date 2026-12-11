@@ -32,5 +32,9 @@ public class ModelServiceImpl implements ModelService {
 		
 		return modelRepository.findByBrandId(Id);
 	}
+	@Override
+	public List<Model> getAll() {
+		return modelRepository.findAll();
+	}
 
 }

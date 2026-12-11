@@ -4,7 +4,9 @@ import lombok.Data;
 
 @Data
 public class ModelDTO {
+	private Integer id;
 	private Integer brandId;
+	private String brandName;
 	private String name;
 	
 }
