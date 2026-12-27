@@ -17,6 +17,8 @@ import lombok.RequiredArgsConstructor;
 @Service
 @RequiredArgsConstructor
 public class ProductImportServiceImpl implements ProductImportService {
+	private static final String PRODUCT_ID = "productId";
+
 	private final ProductImportRepository productImportRepository;
 
 	@Override
@@ -51,6 +53,9 @@ public class ProductImportServiceImpl implements ProductImportService {
 			pageNumber = Integer.parseInt(params.get(PageUtil.PAGE_NUMBER));
 		}
 		Pageable pageable = PageUtil.getPageable(pageNumber, pageLimit);
+		if (params.containsKey(PRODUCT_ID)) {
+			return productImportRepository.findByProductId(Integer.parseInt(params.get(PRODUCT_ID)), pageable);
+		}
 		return productImportRepository.findAll(pageable);
 	}
 

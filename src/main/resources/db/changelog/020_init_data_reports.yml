@@ -1,0 +1,28 @@
+databaseChangeLog:
+- changeSet:
+    id: 020_init_data_reports
+    author: k.rith913158@gmail.com
+    changes:
+    - loadUpdateData:
+        tableName: reports
+        primaryKey: report_id
+        columns:
+        - column:
+            name: report_id
+            type: INTEGER
+        - column:
+            name: report_date
+            type: TIMESTAMP
+        - column:
+            name: sale_id
+            type: INTEGER
+        - column:
+            name: total_amount
+            type: NUMERIC
+        - column:
+            name: total_unit
+            type: INTEGER
+        - column:
+            name: note
+            type: VARCHAR(255)
+        file: db/data/020_init_data_reports.csv

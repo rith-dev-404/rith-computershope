@@ -1,0 +1,6 @@
+report_id,report_date,sale_id,total_amount,total_unit,note
+101,2026-02-02,101,1748.00,2,Daily summary of sale #101
+102,2026-02-03,102,3597.00,3,Daily summary of sale #102
+103,2026-02-05,103,2346.00,4,Daily summary of sale #103
+104,2026-02-07,104,2298.00,2,Daily summary of sale #104
+105,2026-02-10,105,5246.00,4,Daily summary of sale #105
