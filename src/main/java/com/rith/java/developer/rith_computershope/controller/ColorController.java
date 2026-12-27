@@ -14,8 +14,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.rith.java.developer.rith_computershope.dto.ColorDTO;
 import com.rith.java.developer.rith_computershope.dto.PageDTO;
 import com.rith.java.developer.rith_computershope.entity.Color;
+import com.rith.java.developer.rith_computershope.mapper.ColorMapper;
 import com.rith.java.developer.rith_computershope.service.ColorService;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -30,20 +32,26 @@ import lombok.RequiredArgsConstructor;
 	)
 public class ColorController {
 	private final ColorService colorService;
+	private final ColorMapper colorMapper;
 
 	@PostMapping
-	public ResponseEntity<?> createColor(@RequestBody Color color) {
-		return ResponseEntity.ok(colorService.create(color));
+	public ResponseEntity<?> createColor(@RequestBody ColorDTO colorDTO) {
+		Color color = colorMapper.toColor(colorDTO);
+		color = colorService.create(color);
+		return ResponseEntity.ok(colorMapper.toColorDTO(color));
 	}
 
 	@GetMapping("/{id}")
 	public ResponseEntity<?> getColorById(@PathVariable Integer id) {
-		return ResponseEntity.ok(colorService.getById(id));
+		Color color = colorService.getById(id);
+		return ResponseEntity.ok(colorMapper.toColorDTO(color));
 	}
 
 	@PutMapping("/{id}")
-	public ResponseEntity<?> updateById(@PathVariable("id") Integer colorId, @RequestBody Color color) {
-		return ResponseEntity.ok(colorService.update(colorId, color));
+	public ResponseEntity<?> updateById(@PathVariable("id") Integer colorId, @RequestBody ColorDTO colorDTO) {
+		Color color = colorMapper.toColor(colorDTO);
+		Color colorUpdated = colorService.update(colorId, color);
+		return ResponseEntity.ok(colorMapper.toColorDTO(colorUpdated));
 	}
 
 	@GetMapping
