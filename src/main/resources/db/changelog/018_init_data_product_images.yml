@@ -1,0 +1,12 @@
+databaseChangeLog:
+  - changeSet:
+      id: 018_init_data_product_images
+      author: k.rith913158@gmail.com
+      dbms: postgresql
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO product_images (image_id, file_name, content_type, data, time_created)
+              VALUES (101, 'sample.png', 'image/png', decode('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da63fccfc0f01f00050001ffabce36890000000049454e44ae426082', 'hex'), CURRENT_TIMESTAMP)
+              ON CONFLICT (image_id) DO NOTHING;
+              SELECT setval(pg_get_serial_sequence('product_images', 'image_id'), COALESCE((SELECT MAX(image_id) FROM product_images), 1), EXISTS (SELECT 1 FROM product_images));

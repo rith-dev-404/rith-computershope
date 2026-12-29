@@ -20,6 +20,8 @@ databaseChangeLog:
    - include:
        file: db/changelog/017_create_product_images_table.yml
    - include:
+       file: db/changelog/018_init_data_product_images.yml
+   - include:
        file: db/changelog/009_init_data_models.yml
    - include:
        file: db/changelog/010_init_data_colors.yml
@@ -38,8 +40,12 @@ databaseChangeLog:
    - include:
        file: db/changelog/020_init_data_reports.yml
    - include:
+<<<<<<< HEAD
        file: db/changelog/021_reset_reports_sequence.yml
    - include:
        file: db/changelog/018_create_users_table.yml
    - include:
        file: db/changelog/019_init_default_users.yml
+=======
+       file: db/changelog/021_reset_reports_sequence.yml
+>>>>>>> origin/main
