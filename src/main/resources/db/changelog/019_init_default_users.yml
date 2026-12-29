@@ -1,0 +1,83 @@
+# Default users for testing login and roles (BCrypt hashes of the passwords below).
+# Change these passwords in production!
+#   username: admin  password: admin123  role: ADMIN
+#   username: staff  password: staff123  role: STAFF
+#   username: saler  password: saler123  role: SALER
+databaseChangeLog:
+  - changeSet:
+      id: 019_init_default_admin
+      author: k.rith913158@gmail.com
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - sqlCheck:
+                expectedResult: 1
+                sql: SELECT COUNT(*) FROM users WHERE username = 'admin'
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: username
+                  value: admin
+              - column:
+                  name: password
+                  value: '$2a$10$GW97QLbogsY4SMHBx.lBPOIUyUOUbLUThqqHiFRbu4IrxOMHgF7nS'
+              - column:
+                  name: role
+                  value: ADMIN
+              - column:
+                  name: enabled
+                  valueBoolean: true
+
+  - changeSet:
+      id: 019_init_default_staff
+      author: k.rith913158@gmail.com
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - sqlCheck:
+                expectedResult: 1
+                sql: SELECT COUNT(*) FROM users WHERE username = 'staff'
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: username
+                  value: staff
+              - column:
+                  name: password
+                  value: '$2a$10$VMwxgmZaCNaXL7jD4GD/5.wZr7eRtD53FBZx4p7yKFTCXnFASNhrO'
+              - column:
+                  name: role
+                  value: STAFF
+              - column:
+                  name: enabled
+                  valueBoolean: true
+
+  - changeSet:
+      id: 019_init_default_saler
+      author: k.rith913158@gmail.com
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - sqlCheck:
+                expectedResult: 1
+                sql: SELECT COUNT(*) FROM users WHERE username = 'saler'
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: username
+                  value: saler
+              - column:
+                  name: password
+                  value: '$2a$10$2TCGp5uQD3b9.En9fo.OTuuDTicspu0I3Ad9TOCi/N9PY8hOvZoHa'
+              - column:
+                  name: role
+                  value: SALER
+              - column:
+                  name: enabled
+                  valueBoolean: true

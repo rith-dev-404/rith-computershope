@@ -121,6 +121,54 @@ Run unit tests using Maven:
 mvn test
 ```
 
+## Authentication & Roles (JWT)
+
+All shop endpoints require a JWT Bearer token. Public endpoints: `/auth/login`, `/auth/register`, `/v3/api-docs/**`, `/swagger-ui/**`, `/h2-console/**`.
+
+### Default seeded accounts (Liquibase `019`)
+
+| Username | Password   | Role   |
+|----------|------------|--------|
+| `admin`  | `admin123` | ADMIN  |
+| `staff`  | `staff123` | STAFF  |
+| `saler`  | `saler123` | SALER  |
+
+> Change these passwords in production. Set `APP_JWT_SECRET` (at least 32 characters) and optionally `APP_JWT_EXPIRATION_MS` via environment variables.
+
+### Login and use the token
+
+```bash
+# 1. Login -> returns { "token": "...", "tokenType": "Bearer", "role": "ADMIN", ... }
+curl -X POST http://localhost:8080/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"admin","password":"admin123"}'
+
+# 2. Call protected APIs
+curl http://localhost:8080/products -H "Authorization: Bearer <token>"
+```
+
+In Swagger UI, click **Authorize** and paste the token (without `Bearer `).
+
+### Role permissions
+
+| Resource | ADMIN | STAFF | SALER |
+|----------|-------|-------|-------|
+| `/auth/me` | View own profile | View own profile | View own profile |
+| `/users/**` (user management) | Full CRUD (assign any role) | 403 Forbidden | 403 Forbidden |
+| `POST /auth/register` (public) | Creates `SALER` only | Creates `SALER` only | Creates `SALER` only |
+| `/brands`, `/models`, `/colors`, `/products` | GET, POST, PUT, DELETE | GET, POST, PUT (no DELETE) | GET only |
+| `/images` (`GET` is public for `<img>` tags; no DELETE endpoint) | GET (public), POST | GET (public), POST | GET (public); POST 403 |
+| `/product-imports` | GET, POST, PUT, DELETE | GET, POST, PUT (no DELETE) | 403 Forbidden |
+| `/reports` | GET, POST, PUT, DELETE | GET, POST, PUT (no DELETE) | 403 Forbidden |
+| `/sales`, `/sale-details` | GET, POST, PUT, DELETE | GET, POST, PUT (no DELETE) | GET, POST (no PUT/DELETE) |
+
+### User management (ADMIN only)
+
+- `POST /users` with `{"username":"...","password":"...","role":"ADMIN|STAFF|SALER"}` -> `201 Created`
+- `GET /users?_page=1&_limit=10`, `GET /users/{id}`
+- `PUT /users/{id}` with any of `{"password":"...","role":"STAFF","enabled":false}`
+- `DELETE /users/{id}`
+
 ##  Author
 
 **Rith**

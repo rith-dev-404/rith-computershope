@@ -33,3 +33,13 @@ databaseChangeLog:
        file: db/changelog/014_init_data_sale_details.yml
    - include:
        file: db/changelog/015_reset_sales_model_sequences.yml
+   - include:
+       file: db/changelog/019_create_reports_table.yml
+   - include:
+       file: db/changelog/020_init_data_reports.yml
+   - include:
+       file: db/changelog/021_reset_reports_sequence.yml
+   - include:
+       file: db/changelog/018_create_users_table.yml
+   - include:
+       file: db/changelog/019_init_default_users.yml

@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 021_reset_reports_sequence
+      author: k.rith913158@gmail.com
+      dbms: postgresql
+      changes:
+        - sql:
+            sql: |
+              SELECT setval(pg_get_serial_sequence('reports', 'report_id'), COALESCE((SELECT MAX(report_id) FROM reports), 1), EXISTS (SELECT 1 FROM reports));
