@@ -1,0 +1,5 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/018_create_users_table.yml
+  - include:
+      file: db/changelog/019_init_default_users.yml

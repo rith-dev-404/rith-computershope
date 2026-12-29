@@ -1,13 +1,20 @@
 spring:
   datasource:
-    url: jdbc:h2:mem:mydb 
+    url: jdbc:h2:mem:mydb
     username: sa
-    password: 
-    driver-class-name:  org.h2.Driver
+    password:
+    driver-class-name: org.h2.Driver
   jpa:
-   properties: 
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
     hibernate:
-     dialect: org.hibernate.dialect.H2Dialect
-   hibernate:
-    ddl-auto: create
-  
+      ddl-auto: create-drop
+  liquibase:
+    # Tests create schema from JPA entities on H2 (master changelog data migrations are PostgreSQL-specific)
+    enabled: false
+
+app:
+  jwt:
+    secret: test-jwt-secret-key-at-least-32-bytes-long-for-unit-and-integration-tests
+    expiration-ms: 86400000
